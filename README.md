@@ -1,5 +1,7 @@
 # jobhunt
 
+[Project page and CLI walkthrough](https://jobhunt-self-one.vercel.app/) · [CI build and smoke test runs](https://github.com/Jesseman-418/jobhunt/actions)
+
 A fast, local-first CLI job application tracker built in Go.
 
 Track every application from saved to offer, view pipeline statistics, filter by status or company, and export to CSV -- all from your terminal.
@@ -22,7 +24,6 @@ Track every application from saved to offer, view pipeline statistics, filter by
 ```bash
 git clone https://github.com/Jesseman-418/jobhunt.git
 cd jobhunt
-go mod tidy
 make build
 ```
 
