@@ -144,7 +144,7 @@ jobhunt/
 - [cobra](https://github.com/spf13/cobra) -- CLI framework
 - [modernc.org/sqlite](https://pkg.go.dev/modernc.org/sqlite) -- Pure Go SQLite driver
 - [lipgloss](https://github.com/charmbracelet/lipgloss) -- Terminal styling
-- [tablewriter](https://github.com/olekukonez/tablewriter) -- ASCII table output
+- [tablewriter](https://github.com/olekukonko/tablewriter) -- ASCII table output
 
 ## Screenshots
 

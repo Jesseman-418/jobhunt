@@ -1,0 +1,23 @@
+name: Go build and CLI smoke test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go test ./...
+      - run: go build -o jobhunt .
+      - name: Verify persisted application and CSV export
+        run: |
+          db="$RUNNER_TEMP/demo.db"
+          ./jobhunt --db "$db" add 'Backend Engineer' --company 'Demo Company'
+          ./jobhunt --db "$db" update 1 --status interview
+          ./jobhunt --db "$db" list
+          ./jobhunt --db "$db" stats
+          ./jobhunt --db "$db" export "$RUNNER_TEMP/demo.csv"
+          grep -qi 'Demo Company,Backend Engineer,,interview' "$RUNNER_TEMP/demo.csv"

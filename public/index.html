@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobHunt · Go application tracker</title>
+<meta name="description" content="A Go CLI that tracks job applications in a local SQLite database.">
+<style>
+:root { color-scheme: dark; font: 16px/1.65 system-ui, sans-serif; background: #101713; color: #e9f2ec; }
+body { margin: 0; }
+main { max-width: 52rem; margin: auto; padding: clamp(2rem, 9vw, 7rem) 1.5rem; }
+h1 { font-size: clamp(3rem, 11vw, 7rem); line-height: 1; margin: .35em 0 .2em; letter-spacing: -.07em; }
+p { max-width: 42rem; color: #b9c8be; }
+a, .stack { color: #a8e6bc; }
+pre { border: 1px solid #345444; padding: 1.2rem; border-radius: .6rem; background: #19251e; overflow: auto; }
+h2 { margin-top: 2rem; }
+</style>
+</head>
+<body>
+<main>
+<p class="stack">Go · Cobra · SQLite</p>
+<h1>JobHunt</h1>
+<p>Track job applications from the terminal. Filter your pipeline, review response statistics and export the data to CSV. SQLite stores the data locally and applies versioned migrations when the CLI starts.</p>
+<p><a href="https://github.com/Jesseman-418/jobhunt">Source and documentation</a> · <a href="https://github.com/Jesseman-418/jobhunt/actions">Build and test results</a></p>
+<h2>Try it locally</h2>
+<pre><code>git clone https://github.com/Jesseman-418/jobhunt.git
+cd jobhunt
+go build -o jobhunt .
+./jobhunt --db demo.db add "Backend Engineer" --company "Example"
+./jobhunt --db demo.db update 1 --status interview
+./jobhunt --db demo.db list
+./jobhunt --db demo.db stats
+./jobhunt --db demo.db export demo.csv</code></pre>
+</main>
+</body>
+</html>

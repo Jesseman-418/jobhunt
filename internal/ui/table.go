@@ -7,7 +7,7 @@ import (
 	"strings"
 
 	"github.com/charmbracelet/lipgloss"
-	"github.com/olekukonez/tablewriter"
+	"github.com/olekukonko/tablewriter"
 
 	"github.com/Jesseman-418/jobhunt/internal/models"
 )
